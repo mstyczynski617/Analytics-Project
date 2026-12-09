@@ -8,10 +8,11 @@ How much do students' later earnings differ across college tiers and sectors aft
 
 | Item | Open |
 | --- | --- |
-| Interactive report | [Download the standalone HTML](https://raw.githubusercontent.com/mstyczynski617/Analytics-Project/main/docs/index.html) and open it in a browser. It works offline. [Page source](docs/index.html) |
-| Static report | [Overleaf project ZIP](report/overleaf_project.zip) · [Editable LaTeX source](report/static/main.tex) |
+| Interactive report | [Open the live report on GitHub Pages](https://mstyczynski617.github.io/Analytics-Project/) · [Offline HTML download](https://github.com/mstyczynski617/Analytics-Project/raw/refs/heads/main/docs/index.html) |
+| Static report | [Read the compiled draft](report/college_earnings_draft.pdf) · [Open the project in Overleaf](https://www.overleaf.com/docs?snip_uri=https%3A%2F%2Fraw.githubusercontent.com%2Fmstyczynski617%2FAnalytics-Project%2Fmain%2Freport%2Foverleaf_project.zip) · [Download the Overleaf ZIP](https://github.com/mstyczynski617/Analytics-Project/raw/refs/heads/main/report/overleaf_project.zip) · [Editable LaTeX](report/static/main.tex) |
 | Presentation | [Figure slides in PDF](presentation/college_earnings_slides.pdf) · [Timing and recording status](presentation/README.md) |
 | Numeric results | [Matched tier comparisons](output/tables/tier_comparisons.csv) · [Model metrics](output/tables/model_performance.csv) · [Example predictions](output/tables/example_predictions.csv) |
+| Finishing the submission | [Step-by-step checklist](documentation/submission_checklist.md) · [AI collaboration worksheet](documentation/postmortem.md) · [Dated evidence](documentation/postmortem_evidence.md) |
 | Documentation | [Proposal](documentation/proposal.md) · [Source](documentation/data_provenance.md) · [Codebook](documentation/codebook.md) · [Audit](documentation/data_audit.md) · [Cleaning](documentation/wrangling_log.md) · [Exploration record](documentation/eda_plan.md) · [Equations](documentation/model_equations.md) · [Decision log](documentation/prompt_log.md) · [Personal postmortem worksheet](documentation/postmortem.md) |
 
 ## Questions for a state higher-education board
@@ -25,7 +26,7 @@ How much do students' later earnings differ across college tiers and sectors aft
 1. Download the repository ZIP from the green **Code** button and extract it, or clone this repository. Keep the supplied mrc_table3.csv at the project root.
 2. Open the folder as an existing RStudio project, or set R's working directory to the extracted folder containing README.md.
 3. Once per computer, install the two analysis packages with `install.packages(c("ggplot2", "jsonlite"))`. On a system without a zip command, also install the `zip` R package to rebuild the Overleaf ZIP.
-4. Run `source("scripts/00_run_all.R")` from the R console. The local reference run takes roughly ten seconds. The HTML and PDF slides open directly. For the course PDF, upload the Overleaf ZIP as a new project and compile main.tex.
+4. Run `source("scripts/00_run_all.R")` from the R console. The local reference run takes about five seconds. The HTML and PDF slides open directly. For the course PDF, upload the Overleaf ZIP as a new project and compile main.tex.
 
 The pinned input is already in this repository. If absent locally, the script can download that revision into data/raw and verify it. The source is Opportunity Insights Table 3. A standalone redistribution license is not stated on the catalog entry. [Source and exact checksum](documentation/data_provenance.md)
 
@@ -40,7 +41,7 @@ The pinned input is already in this repository. If absent locally, the script ca
 | [04_figures.R](scripts/04_figures.R) | Exploration and model summaries | Nine vector PDF charts in output/figures | ggplot2, grDevices |
 | [05_reports.R](scripts/05_reports.R) | Computed tables, plots and hand-written templates | docs/index.html, LaTeX tables, Overleaf ZIP and presentation PDF | jsonlite, grid, grDevices, utils, optional zip |
 
-Raw inputs stay intact. The analysis-ready table is written to data/processed. Output tables and plotted quantities come from the same scripts. The report and slides live under report and presentation. [Software versions](documentation/software.md)
+Raw inputs stay intact. The analysis-ready table is written to data/processed. Output tables and plotted quantities come from the same scripts. The report and slides live under report and presentation. [Software versions](documentation/software.md) · [Replication checks](documentation/replication_check.md)
 
 ## AI assistance and student review
 
