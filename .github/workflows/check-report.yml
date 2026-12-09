@@ -1,0 +1,36 @@
+name: Check analysis and compile report
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - 'report/static/**'
+      - 'report/web_template.html'
+      - '.github/workflows/check-report.yml'
+permissions:
+  contents: read
+jobs:
+  report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install R and LaTeX tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends r-base-core r-cran-ggplot2 r-cran-jsonlite texlive-latex-recommended texlive-fonts-recommended
+      - name: Regenerate the analysis from a fresh checkout
+        run: Rscript scripts/00_run_all.R
+      - name: Compile the editable report
+        working-directory: report/static
+        run: |
+          pdflatex -interaction=nonstopmode -halt-on-error main.tex
+          pdflatex -interaction=nonstopmode -halt-on-error main.tex
+          cp main.pdf ../college_earnings_report.pdf
+      - name: Attach the compiled report
+        uses: actions/upload-artifact@v4
+        with:
+          name: college-earnings-report
+          path: report/college_earnings_report.pdf
+          if-no-files-found: error
