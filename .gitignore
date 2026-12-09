@@ -1,0 +1,49 @@
+# --- Temporary files ---
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+.Rhistory
+.RData
+.Rproj.user/
+.Rapp.history
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+.ipynb_checkpoints/
+
+# --- Scratch folder for quick trials ---
+scratch/
+
+# --- Operating-system clutter ---
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# --- Passwords, keys, credentials ---
+.env
+.env.*
+.Renviron
+.httr-oauth
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+*secret*
+*password*
+*credential*
+*token*

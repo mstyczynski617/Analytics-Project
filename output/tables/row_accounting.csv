@@ -1,0 +1,5 @@
+"step","before","after","reason","removed"
+"Read CSV",29580,29580,"Recognize the optional title line before the 84-field header.",0
+"Keep specific colleges",29580,29556,"National aggregates with IDs -999 and -1 are outside the population.",24
+"Require recorded model fields",29556,26097,"A missing earnings median cannot supply a target. All missing model inputs occur in these same rows.",3459
+"Label and derive",26097,26097,"Decode tier-sector combinations and region, retain reported zeros and create the same-cohort label.",0
