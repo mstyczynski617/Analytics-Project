@@ -1,0 +1,2 @@
+"n","colleges","earnings_r2","earnings_rmse","earnings_mae","mean_only_rmse","lpm_r2","accuracy","majority","below_zero","above_one","outside_share","score_min","score_max","pooled_cutoff","labels_changed"
+26097,2463,0.711111967496159,6593.74122309895,4439.50793004194,12267.8123217799,0.504219653080875,0.832930988236196,0.502356592711787,1814,695,0.096141318925547,-0.614484169039123,1.27675940663393,26400,6320

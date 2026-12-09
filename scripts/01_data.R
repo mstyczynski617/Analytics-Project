@@ -3,7 +3,15 @@ candidates <- c(Sys.getenv("MRC_CSV", unset = ""), project_path("mrc_table3.csv"
                 project_path("data", "raw", "mrc_table3.csv"))
 input <- candidates[nzchar(candidates) & file.exists(candidates)][1]
 if (is.na(input)) {
-  stop("Place the repository's mrc_table3.csv at the project root or in data/raw, then rerun.")
+  pinned <- paste0("https://raw.githubusercontent.com/mstyczynski617/Analytics-Project/",
+                   "8491a92c468c1140f0e061ddc384e79224f4f9f0/mrc_table3.csv")
+  staged <- tempfile(tmpdir = project_path("data", "raw"))
+  download.file(pinned, staged, mode = "wb", quiet = TRUE)
+  if (unname(tools::md5sum(staged)) != "bc2fdf5d97c42cf5f98cccd67800b774") {
+    stop("Downloaded bytes differ from the pinned project input.")
+  }
+  input <- project_path("data", "raw", "mrc_table3.csv")
+  if (file.exists(input) || !file.rename(staged, input)) stop("Could not install the raw input safely.")
 }
 title_line <- trimws(readLines(input, n = 1, warn = FALSE))
 if (title_line != "mrc_table3" && !startsWith(title_line, "super_opeid,cohort,")) {

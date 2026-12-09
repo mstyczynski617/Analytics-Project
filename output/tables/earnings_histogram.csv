@@ -1,0 +1,458 @@
+"cohort","sector","lower","n"
+1990,"Public",0,1
+1986,"Private nonprofit",0,2
+1987,"Private nonprofit",0,2
+1988,"Private nonprofit",0,2
+1989,"Private nonprofit",0,2
+1990,"Private nonprofit",0,4
+1991,"Private nonprofit",0,6
+1985,"Public",5000,1
+1986,"Public",5000,1
+1987,"Public",5000,1
+1988,"Public",5000,1
+1989,"Public",5000,2
+1990,"Public",5000,3
+1991,"Public",5000,36
+1984,"Private nonprofit",5000,2
+1985,"Private nonprofit",5000,1
+1986,"Private nonprofit",5000,2
+1987,"Private nonprofit",5000,1
+1988,"Private nonprofit",5000,4
+1989,"Private nonprofit",5000,4
+1990,"Private nonprofit",5000,12
+1991,"Private nonprofit",5000,76
+1983,"For-profit",5000,1
+1984,"For-profit",5000,1
+1986,"For-profit",5000,2
+1987,"For-profit",5000,2
+1988,"For-profit",5000,8
+1989,"For-profit",5000,7
+1990,"For-profit",5000,10
+1991,"For-profit",5000,29
+1983,"Public",10000,7
+1984,"Public",10000,5
+1985,"Public",10000,5
+1986,"Public",10000,9
+1987,"Public",10000,21
+1988,"Public",10000,52
+1989,"Public",10000,110
+1990,"Public",10000,308
+1991,"Public",10000,820
+1980,"Private nonprofit",10000,1
+1981,"Private nonprofit",10000,1
+1982,"Private nonprofit",10000,1
+1983,"Private nonprofit",10000,4
+1984,"Private nonprofit",10000,6
+1985,"Private nonprofit",10000,10
+1986,"Private nonprofit",10000,8
+1987,"Private nonprofit",10000,11
+1988,"Private nonprofit",10000,19
+1989,"Private nonprofit",10000,41
+1990,"Private nonprofit",10000,89
+1991,"Private nonprofit",10000,441
+1980,"For-profit",10000,2
+1981,"For-profit",10000,2
+1982,"For-profit",10000,8
+1983,"For-profit",10000,20
+1984,"For-profit",10000,26
+1985,"For-profit",10000,35
+1986,"For-profit",10000,38
+1987,"For-profit",10000,79
+1988,"For-profit",10000,89
+1989,"For-profit",10000,114
+1990,"For-profit",10000,135
+1991,"For-profit",10000,167
+1980,"Public",15000,12
+1981,"Public",15000,18
+1982,"Public",15000,30
+1983,"Public",15000,50
+1984,"Public",15000,72
+1985,"Public",15000,86
+1986,"Public",15000,144
+1987,"Public",15000,272
+1988,"Public",15000,417
+1989,"Public",15000,617
+1990,"Public",15000,651
+1991,"Public",15000,325
+1980,"Private nonprofit",15000,1
+1981,"Private nonprofit",15000,3
+1982,"Private nonprofit",15000,4
+1983,"Private nonprofit",15000,8
+1984,"Private nonprofit",15000,13
+1985,"Private nonprofit",15000,14
+1986,"Private nonprofit",15000,24
+1987,"Private nonprofit",15000,44
+1988,"Private nonprofit",15000,53
+1989,"Private nonprofit",15000,103
+1990,"Private nonprofit",15000,244
+1991,"Private nonprofit",15000,270
+1980,"For-profit",15000,8
+1981,"For-profit",15000,10
+1982,"For-profit",15000,15
+1983,"For-profit",15000,41
+1984,"For-profit",15000,63
+1985,"For-profit",15000,63
+1986,"For-profit",15000,84
+1987,"For-profit",15000,84
+1988,"For-profit",15000,111
+1989,"For-profit",15000,124
+1990,"For-profit",15000,112
+1991,"For-profit",15000,79
+1980,"Public",20000,63
+1981,"Public",20000,87
+1982,"Public",20000,129
+1983,"Public",20000,208
+1984,"Public",20000,295
+1985,"Public",20000,380
+1986,"Public",20000,466
+1987,"Public",20000,465
+1988,"Public",20000,421
+1989,"Public",20000,285
+1990,"Public",20000,208
+1991,"Public",20000,28
+1980,"Private nonprofit",20000,7
+1981,"Private nonprofit",20000,16
+1982,"Private nonprofit",20000,14
+1983,"Private nonprofit",20000,29
+1984,"Private nonprofit",20000,44
+1985,"Private nonprofit",20000,48
+1986,"Private nonprofit",20000,64
+1987,"Private nonprofit",20000,89
+1988,"Private nonprofit",20000,150
+1989,"Private nonprofit",20000,253
+1990,"Private nonprofit",20000,316
+1991,"Private nonprofit",20000,55
+1980,"For-profit",20000,9
+1981,"For-profit",20000,9
+1982,"For-profit",20000,17
+1983,"For-profit",20000,40
+1984,"For-profit",20000,61
+1985,"For-profit",20000,65
+1986,"For-profit",20000,61
+1987,"For-profit",20000,66
+1988,"For-profit",20000,62
+1989,"For-profit",20000,36
+1990,"For-profit",20000,26
+1991,"For-profit",20000,19
+1980,"Public",25000,228
+1981,"Public",25000,288
+1982,"Public",25000,345
+1983,"Public",25000,397
+1984,"Public",25000,378
+1985,"Public",25000,361
+1986,"Public",25000,293
+1987,"Public",25000,225
+1988,"Public",25000,164
+1989,"Public",25000,149
+1990,"Public",25000,37
+1991,"Public",25000,9
+1980,"Private nonprofit",25000,25
+1981,"Private nonprofit",25000,25
+1982,"Private nonprofit",25000,35
+1983,"Private nonprofit",25000,66
+1984,"Private nonprofit",25000,81
+1985,"Private nonprofit",25000,109
+1986,"Private nonprofit",25000,132
+1987,"Private nonprofit",25000,197
+1988,"Private nonprofit",25000,258
+1989,"Private nonprofit",25000,249
+1990,"Private nonprofit",25000,131
+1991,"Private nonprofit",25000,16
+1980,"For-profit",25000,16
+1981,"For-profit",25000,24
+1982,"For-profit",25000,31
+1983,"For-profit",25000,37
+1984,"For-profit",25000,43
+1985,"For-profit",25000,39
+1986,"For-profit",25000,34
+1987,"For-profit",25000,20
+1988,"For-profit",25000,15
+1989,"For-profit",25000,13
+1990,"For-profit",25000,10
+1991,"For-profit",25000,4
+1980,"Public",30000,262
+1981,"Public",30000,245
+1982,"Public",30000,233
+1983,"Public",30000,219
+1984,"Public",30000,194
+1985,"Public",30000,160
+1986,"Public",30000,128
+1987,"Public",30000,130
+1988,"Public",30000,127
+1989,"Public",30000,50
+1990,"Public",30000,12
+1980,"Private nonprofit",30000,71
+1981,"Private nonprofit",30000,61
+1982,"Private nonprofit",30000,78
+1983,"Private nonprofit",30000,121
+1984,"Private nonprofit",30000,154
+1985,"Private nonprofit",30000,187
+1986,"Private nonprofit",30000,226
+1987,"Private nonprofit",30000,237
+1988,"Private nonprofit",30000,211
+1989,"Private nonprofit",30000,128
+1990,"Private nonprofit",30000,47
+1991,"Private nonprofit",30000,10
+1980,"For-profit",30000,19
+1981,"For-profit",30000,23
+1982,"For-profit",30000,19
+1983,"For-profit",30000,28
+1984,"For-profit",30000,19
+1985,"For-profit",30000,15
+1986,"For-profit",30000,15
+1987,"For-profit",30000,13
+1988,"For-profit",30000,6
+1989,"For-profit",30000,4
+1990,"For-profit",30000,1
+1991,"For-profit",30000,1
+1980,"Public",35000,154
+1981,"Public",35000,148
+1982,"Public",35000,125
+1983,"Public",35000,130
+1984,"Public",35000,119
+1985,"Public",35000,124
+1986,"Public",35000,104
+1987,"Public",35000,83
+1988,"Public",35000,31
+1989,"Public",35000,10
+1990,"Public",35000,1
+1991,"Public",35000,2
+1980,"Private nonprofit",35000,90
+1981,"Private nonprofit",35000,110
+1982,"Private nonprofit",35000,136
+1983,"Private nonprofit",35000,185
+1984,"Private nonprofit",35000,201
+1985,"Private nonprofit",35000,193
+1986,"Private nonprofit",35000,178
+1987,"Private nonprofit",35000,143
+1988,"Private nonprofit",35000,92
+1989,"Private nonprofit",35000,57
+1990,"Private nonprofit",35000,16
+1991,"Private nonprofit",35000,2
+1980,"For-profit",35000,12
+1981,"For-profit",35000,12
+1982,"For-profit",35000,7
+1983,"For-profit",35000,6
+1984,"For-profit",35000,5
+1985,"For-profit",35000,6
+1987,"For-profit",35000,4
+1988,"For-profit",35000,3
+1989,"For-profit",35000,1
+1990,"For-profit",35000,1
+1980,"Public",40000,104
+1981,"Public",40000,86
+1982,"Public",40000,89
+1983,"Public",40000,86
+1984,"Public",40000,78
+1985,"Public",40000,50
+1986,"Public",40000,50
+1987,"Public",40000,17
+1988,"Public",40000,7
+1989,"Public",40000,3
+1990,"Public",40000,1
+1980,"Private nonprofit",40000,88
+1981,"Private nonprofit",40000,106
+1982,"Private nonprofit",40000,117
+1983,"Private nonprofit",40000,148
+1984,"Private nonprofit",40000,145
+1985,"Private nonprofit",40000,117
+1986,"Private nonprofit",40000,105
+1987,"Private nonprofit",40000,72
+1988,"Private nonprofit",40000,49
+1989,"Private nonprofit",40000,12
+1990,"Private nonprofit",40000,5
+1980,"For-profit",40000,3
+1981,"For-profit",40000,2
+1982,"For-profit",40000,3
+1983,"For-profit",40000,3
+1984,"For-profit",40000,3
+1985,"For-profit",40000,3
+1986,"For-profit",40000,4
+1980,"Public",45000,65
+1981,"Public",45000,74
+1982,"Public",45000,54
+1983,"Public",45000,42
+1984,"Public",45000,35
+1985,"Public",45000,31
+1986,"Public",45000,13
+1987,"Public",45000,6
+1988,"Public",45000,3
+1990,"Public",45000,3
+1980,"Private nonprofit",45000,86
+1981,"Private nonprofit",45000,97
+1982,"Private nonprofit",45000,89
+1983,"Private nonprofit",45000,94
+1984,"Private nonprofit",45000,71
+1985,"Private nonprofit",45000,82
+1986,"Private nonprofit",45000,64
+1987,"Private nonprofit",45000,37
+1988,"Private nonprofit",45000,11
+1989,"Private nonprofit",45000,7
+1990,"Private nonprofit",45000,4
+1980,"For-profit",45000,1
+1983,"For-profit",45000,3
+1984,"For-profit",45000,1
+1987,"For-profit",45000,1
+1988,"For-profit",45000,1
+1980,"Public",50000,36
+1981,"Public",50000,24
+1982,"Public",50000,16
+1983,"Public",50000,20
+1984,"Public",50000,18
+1985,"Public",50000,11
+1986,"Public",50000,5
+1987,"Public",50000,3
+1988,"Public",50000,1
+1989,"Public",50000,2
+1990,"Public",50000,1
+1980,"Private nonprofit",50000,70
+1981,"Private nonprofit",50000,48
+1982,"Private nonprofit",50000,48
+1983,"Private nonprofit",50000,61
+1984,"Private nonprofit",50000,54
+1985,"Private nonprofit",50000,48
+1986,"Private nonprofit",50000,24
+1987,"Private nonprofit",50000,11
+1988,"Private nonprofit",50000,4
+1989,"Private nonprofit",50000,5
+1990,"Private nonprofit",50000,4
+1981,"For-profit",50000,1
+1982,"For-profit",50000,1
+1983,"For-profit",50000,1
+1986,"For-profit",50000,1
+1980,"Public",55000,16
+1981,"Public",55000,17
+1982,"Public",55000,20
+1983,"Public",55000,9
+1984,"Public",55000,7
+1985,"Public",55000,4
+1986,"Public",55000,2
+1987,"Public",55000,1
+1988,"Public",55000,1
+1989,"Public",55000,1
+1980,"Private nonprofit",55000,42
+1981,"Private nonprofit",55000,45
+1982,"Private nonprofit",55000,46
+1983,"Private nonprofit",55000,35
+1984,"Private nonprofit",55000,29
+1985,"Private nonprofit",55000,18
+1986,"Private nonprofit",55000,9
+1987,"Private nonprofit",55000,7
+1988,"Private nonprofit",55000,5
+1989,"Private nonprofit",55000,5
+1990,"Private nonprofit",55000,2
+1980,"Public",60000,13
+1981,"Public",60000,7
+1982,"Public",60000,7
+1983,"Public",60000,5
+1984,"Public",60000,4
+1985,"Public",60000,2
+1986,"Public",60000,3
+1987,"Public",60000,2
+1988,"Public",60000,4
+1989,"Public",60000,3
+1980,"Private nonprofit",60000,22
+1981,"Private nonprofit",60000,25
+1982,"Private nonprofit",60000,22
+1983,"Private nonprofit",60000,21
+1984,"Private nonprofit",60000,24
+1985,"Private nonprofit",60000,10
+1986,"Private nonprofit",60000,7
+1987,"Private nonprofit",60000,4
+1988,"Private nonprofit",60000,5
+1989,"Private nonprofit",60000,3
+1980,"Public",65000,6
+1981,"Public",65000,6
+1982,"Public",65000,5
+1983,"Public",65000,3
+1984,"Public",65000,1
+1985,"Public",65000,1
+1986,"Public",65000,1
+1987,"Public",65000,1
+1980,"Private nonprofit",65000,16
+1981,"Private nonprofit",65000,9
+1982,"Private nonprofit",65000,9
+1983,"Private nonprofit",65000,17
+1984,"Private nonprofit",65000,6
+1985,"Private nonprofit",65000,4
+1986,"Private nonprofit",65000,6
+1987,"Private nonprofit",65000,3
+1988,"Private nonprofit",65000,2
+1989,"Private nonprofit",65000,1
+1980,"For-profit",65000,1
+1985,"For-profit",65000,1
+1980,"Public",70000,5
+1981,"Public",70000,2
+1983,"Public",70000,3
+1984,"Public",70000,2
+1985,"Public",70000,1
+1986,"Public",70000,1
+1987,"Public",70000,1
+1980,"Private nonprofit",70000,16
+1981,"Private nonprofit",70000,19
+1982,"Private nonprofit",70000,19
+1983,"Private nonprofit",70000,9
+1984,"Private nonprofit",70000,8
+1985,"Private nonprofit",70000,4
+1986,"Private nonprofit",70000,1
+1988,"Private nonprofit",70000,1
+1983,"For-profit",70000,1
+1984,"For-profit",70000,1
+1980,"Public",75000,1
+1981,"Public",75000,3
+1982,"Public",75000,2
+1983,"Public",75000,1
+1984,"Public",75000,3
+1986,"Public",75000,1
+1987,"Public",75000,1
+1980,"Private nonprofit",75000,5
+1981,"Private nonprofit",75000,8
+1982,"Private nonprofit",75000,5
+1983,"Private nonprofit",75000,10
+1984,"Private nonprofit",75000,5
+1985,"Private nonprofit",75000,3
+1987,"Private nonprofit",75000,1
+1989,"Private nonprofit",75000,1
+1980,"Public",80000,2
+1981,"Public",80000,1
+1982,"Public",80000,3
+1983,"Public",80000,1
+1985,"Public",80000,3
+1980,"Private nonprofit",80000,10
+1981,"Private nonprofit",80000,6
+1982,"Private nonprofit",80000,8
+1983,"Private nonprofit",80000,3
+1984,"Private nonprofit",80000,2
+1986,"Private nonprofit",80000,1
+1987,"Private nonprofit",80000,1
+1981,"Public",85000,1
+1982,"Public",85000,1
+1983,"Public",85000,1
+1980,"Private nonprofit",85000,7
+1981,"Private nonprofit",85000,4
+1982,"Private nonprofit",85000,1
+1985,"Private nonprofit",85000,2
+1986,"Private nonprofit",85000,1
+1980,"Public",90000,1
+1981,"Public",90000,1
+1980,"Private nonprofit",90000,3
+1981,"Private nonprofit",90000,4
+1982,"Private nonprofit",90000,3
+1980,"Public",95000,1
+1980,"Private nonprofit",95000,3
+1981,"Private nonprofit",95000,1
+1983,"Private nonprofit",95000,1
+1984,"Private nonprofit",95000,1
+1980,"Private nonprofit",1e+05,1
+1985,"Private nonprofit",1e+05,1
+1988,"Private nonprofit",1e+05,1
+1983,"Private nonprofit",105000,2
+1986,"Private nonprofit",105000,1
+1988,"Private nonprofit",105000,1
+1984,"Private nonprofit",110000,1
+1983,"Private nonprofit",115000,1
+1984,"Private nonprofit",115000,1
+1985,"Private nonprofit",115000,1
+1986,"Private nonprofit",115000,1
+1987,"Private nonprofit",115000,1
+1987,"Private nonprofit",120000,1

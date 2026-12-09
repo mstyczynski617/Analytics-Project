@@ -1,0 +1,4 @@
+"college","cohort","group","region","parent","low_share","predicted_earnings","lpm_score","predicted_yes","actual_earnings","actual_yes"
+"Idaho State University",1985,"Selective public","West",71500,0.096675649,33039.8165461507,0.701988958236619,1,26500,0
+"University Of La Verne",1985,"Selective nonprofit","West",70300,0.093584657,32875.5285327369,0.701145567540739,1,39500,1
+"Portland Community College",1985,"Two-year public","West",70000,0.12515758,25997.8236049159,0.163540120089575,0,22700,0
