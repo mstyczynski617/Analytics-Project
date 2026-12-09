@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Family income and earnings after college</title>
+<style>
+:root{--ink:#172d42;--text:#263e4d;--muted:#506673;--line:#cfdbdf;--accent:#00796c;--light:#edf6f4}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,sans-serif;background:#fff;color:var(--text)}
+main,header,nav{max-width:1080px;padding:0 clamp(18px,5vw,66px);margin:auto}header{padding-top:42px;padding-bottom:26px}
+h1,h2,h3{color:var(--ink);line-height:1.16}h1{font-family:Georgia,serif;letter-spacing:-.04em;font-size:clamp(2.5rem,5.9vw,4.8rem);margin:0 0 18px;max-width:850px}
+h2{font-family:Georgia,serif;font-size:clamp(1.8rem,3.5vw,2.6rem);margin:2.7rem 0 .6rem}h3{font-size:1.15rem;margin:0 0 .4rem}
+a{color:#105892}nav{display:flex;flex-wrap:wrap;gap:16px;padding-top:10px;padding-bottom:10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+header p,main>p{max-width:78ch}header p{font-size:1.12rem}figure{margin:24px 0 34px;border-top:2px solid var(--ink);padding-top:15px}
+.sub,figcaption,.note{font-size:.9rem;color:var(--muted)}.sub{margin:0 0 .6rem}.controls{display:flex;flex-wrap:wrap;gap:15px;align-items:end;margin:12px 0}.controls label{font-size:.9rem;font-weight:650}
+select{display:block;font:inherit;padding:6px 24px 6px 8px;margin-top:3px;background:white;border:1px solid #8b9ea7;border-radius:3px;color:var(--ink)}
+.scroll{overflow-x:auto;max-width:100%}.chart svg{display:block;min-width:575px;width:100%;height:auto}.chart text{fill:var(--text);font:12px system-ui,sans-serif}
+.chart .axis{font-size:13px;font-weight:600}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.84rem}.legend i{display:inline-block;width:.65rem;height:.65rem;border-radius:50%;margin-right:5px}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-variant-numeric:tabular-nums}td,th{padding:6px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}th{font-size:.84rem;color:var(--ink)}details{margin:12px 0}summary{cursor:pointer;color:#105892}
+.key{background:var(--light);padding:12px 16px;border-left:4px solid var(--accent);font-variant-numeric:tabular-nums}
+.tip{position:fixed;z-index:3;max-width:265px;background:var(--ink);color:white;padding:5px 9px;border-radius:3px;font-size:13px;pointer-events:none}
+footer{padding:25px 0 50px;border-top:1px solid var(--line);margin-top:32px;color:var(--muted)}:focus-visible{outline:3px solid #a7581e;outline-offset:2px}
+@media(max-width:600px){header{padding-top:26px}figure{margin-bottom:24px}.chart svg{min-width:560px}nav{gap:10px}.scroll{padding-bottom:4px}}
+</style></head><body>
+<header><h1>Family income and earnings after college</h1><p>How much do earnings differ across college tiers and sectors when students come from families with similar incomes?</p><p class="note">BUAN 314-370 · Styczynski · U.S. birth cohorts, 1980–1991</p></header>
+<nav aria-label="Sections"><a href="#read">Comparison</a><a href="#explore">Explorer</a><a href="#model">Models</a><a href="#grants">Access grants</a><a href="#sources">Sources</a></nav>
+<main>
+<section id="read"><h2>Compare colleges on common ground</h2><p id="lead"></p><div class="scroll" id="keytable"></div>
+<p>The reference group is selective public colleges. For each target college, the analysis averages the earnings medians of reference colleges with the same birth year and published median parent income. It then averages those differences across matched target records. Each row carries equal weight. Each tier has its own set of matches.</p></section>
+<section id="explore"><h2>Explore the earnings evidence</h2>
+<figure id="hist"><h3></h3><p class="sub">Select a birth cohort and sector to change both the distribution and the summary.</p><div class="controls"><label>Birth cohort<select id="yr"></select></label><label>College sector<select id="sector"></select></label></div><p class="key" id="explorer-result" aria-live="polite"></p><div class="chart scroll"></div><figcaption></figcaption></figure>
+<figure id="coverage"><h3></h3><p class="sub">Every year begins with the full roster of study colleges. The heights show how many report the needed data.</p><div class="chart scroll"></div><figcaption></figcaption></figure>
+<figure id="trend"><h3></h3><p class="sub">Earnings were measured in 2014. Birth year also determines the age at measurement.</p><div class="controls"><label>Show sector<select id="trend-sector"></select></label></div><div class="legend"></div><div class="chart scroll"></div><figcaption></figcaption></figure>
+<figure id="bands"><h3></h3><p class="sub">Means of college earnings medians across cohorts. Missing combinations have no observed colleges in the band.</p><div class="legend"></div><div class="chart scroll"></div><figcaption></figcaption></figure>
+<figure id="gaps"><h3></h3><p class="sub">The vertical line is the selective-public reference. Open points indicate limited overlap.</p><div class="controls"><label>Show matched groups<select id="overlap"><option value="all">All matched groups</option><option value="supported">At least 30 matches and 5 colleges</option></select></label></div><div class="chart scroll"></div><div class="scroll" id="gaptable"></div><figcaption></figcaption></figure>
+<figure id="corr"><h3></h3><p class="sub">Pearson correlations run from −1 to +1. The yes-or-no label comes directly from the child earnings measure.</p><div class="chart scroll"></div><figcaption></figcaption></figure></section>
+<section id="model"><h2>What the two models predict</h2><p id="performance"></p><div class="scroll" id="confusion"></div>
+<p>Both models use the observed tier-sector combination, median parent income, the share from bottom-quintile families, region and birth cohort. The binary target is strictly above the national college median within the birth cohort. A score of 0.5 or higher counts as a yes.</p>
+<p id="sensitivity"></p>
+<figure id="fit"><h3></h3><p class="sub">Fitted versus observed earnings. Circle area reflects the record count in each $2,500 by $2,500 bin. The diagonal marks perfect fit.</p><div class="chart scroll"></div><figcaption></figcaption></figure>
+<figure id="residual"><h3></h3><p class="sub">Positive errors mean that observed earnings exceeded the prediction. Larger circles contain more records.</p><div class="chart scroll"></div><figcaption></figcaption></figure>
+<figure id="lpm"><h3></h3><p class="sub">The two lines each sum to 100%. Scores outside zero to one remain visible.</p><div class="legend"></div><div class="chart scroll"></div><figcaption></figcaption></figure>
+<h3>Three observed college profiles</h3><div class="scroll" id="casetable"></div><p class="note">All three colleges are in the West, in the 1985 cohort. Within each tier, selection used proximity to $70,000 in median parent income. Outcomes played no part in choosing the cases.</p>
+<details><summary>Both fitted equations and reference categories</summary><p>Start with the intercept and add each applicable term. Scale parent income by $10,000 and the bottom-quintile share by 10 percentage points. Reference categories are selective public, Northeast and 1985. The intercept extrapolates to zero parental income.</p><div class="scroll" id="terms"></div></details></section>
+<section id="grants"><h2>What the board can do with this evidence</h2>
+<p>Observed shortfalls identify tiers where a board could examine program mix, local wages, completion and transfer patterns. Students select into institutions, and similar median parent income still permits different student backgrounds within each college.</p>
+<p>The access-grant proposal targets each bottom-quintile student's own earnings. Optimizing awards requires a state roster, costs, eligible applicant counts and an estimate of the change in the chance of clearing the threshold caused by a grant. With a fixed budget and a 10% ceiling per college, full spending requires at least ten eligible colleges and sufficient combined capacity. College-wide model scores cannot supply the effect of granting money to one student.</p>
+<p>The earnings measure covers college attendees, including those who did not graduate. Sample coverage varies by cohort. For an enrollment-time forecast, capture family income and the enrollment roster as of the scoring date. The historical source uses parent income through age 19 and college attendance through age 22. A prospective study would fix a measurement age and test predictions on later students.</p></section>
+<footer id="sources"><strong>Sources and replication</strong><p>Opportunity Insights, Mobility Report Cards, Table 3. Earnings are in 2015 dollars. <a href="https://opportunityinsights.org/wp-content/uploads/2018/04/Codebook-MRC-Table-3.pdf">Codebook</a> · <a href="https://doi.org/10.1093/qje/qjaa005">Research article</a> · <a href="https://github.com/mstyczynski617/Analytics-Project">R code and reports</a></p>
+<p>Codex wrote and ran the R scripts, drew the charts and built this page. Automated checks verify row accounting, benchmark coding and model totals. The student approved the sample rules. The final narrative, recommendation and assessment of AI assistance are for the student to complete.</p></footer>
+</main><div id="tip" class="tip" hidden></div>
+<script type="application/json" id="data">__PROJECT_DATA__</script>
+<script>
+"use strict";
+const D=JSON.parse(document.getElementById("data").textContent);
+const el=id=>document.getElementById(id), one=(id,selector)=>el(id).querySelector(selector);
+const nf=new Intl.NumberFormat("en-US"), usd=n=>(n<0?"−$":"$")+nf.format(Math.round(Math.abs(n)));
+const pct=n=>(100*n).toFixed(1)+"%", k=n=>(n<0?"−$":"$")+(Math.abs(n)/1000).toLocaleString("en-US",{maximumFractionDigits:1})+"k";
+const sectors=["Public","Private nonprofit","For-profit"], colors={"Public":"#215991","Private nonprofit":"#008273","For-profit":"#B95119","Above median":"#008273","At or below":"#734A83"};
+const ns="http://www.w3.org/2000/svg", theme="#d7e1e6", tip=el("tip");
+function node(name,attrs={},parent,text){
+  const v=document.createElementNS(ns,name);
+  Object.entries(attrs).forEach(([a,b])=>v.setAttribute(a,b));
+  if(text!==undefined)v.textContent=text;if(parent)parent.append(v);return v;
+}
+function readableMark(mark,detail){
+  node("title",{},mark,detail);
+  mark.addEventListener("pointermove",e=>{tip.hidden=false;tip.textContent=detail;tip.style.left=Math.max(4,Math.min(innerWidth-265,e.clientX+10))+"px";tip.style.top=Math.max(5,e.clientY-45)+"px"});
+  mark.addEventListener("pointerleave",()=>tip.hidden=true);
+}
+function table(id,headers,rows){
+  const t=document.createElement("table"), th=t.createTHead().insertRow();
+  headers.forEach(h=>{const c=document.createElement("th");c.scope="col";c.textContent=h;th.append(c)});
+  const b=t.createTBody();rows.forEach(row=>{const tr=b.insertRow();row.forEach(v=>{tr.insertCell().textContent=v})});
+  el(id).replaceChildren(t);
+}
+function options(id,values){values.forEach(v=>el(id).add(new Option(v==="All"?"All":v,v)))}
+function legend(id,labels){const box=one(id,".legend");box.replaceChildren();labels.forEach(v=>{const wrap=document.createElement("span"),i=document.createElement("i");i.style.background=colors[v];wrap.append(i,document.createTextNode(v));box.append(wrap)})}
+function svg(id,h=355,w=860){
+  const s=node("svg",{viewBox:"0 0 "+w+" "+h,role:"img","aria-label":D.titles[id]});
+  const host=one(id,".chart");host.replaceChildren(s);return s;
+}
+function caption(id,n,tail=""){one(id,"figcaption").textContent="Opportunity Insights Table 3 · "+nf.format(n)+" college-cohort records"+tail}
+function frame(id,xd,yd,opt={}){
+  const w=860,h=opt.h||350,l=opt.left||78,r=24,t=17,b=opt.bottom||54,s=svg(id,h,w);
+  const xs=v=>l+(v-xd[0])/(xd[1]-xd[0])*(w-l-r),ys=v=>h-b-(v-yd[0])/(yd[1]-yd[0])*(h-b-t);
+  const xt=opt.xt||Array.from({length:6},(_,i)=>xd[0]+i*(xd[1]-xd[0])/5);
+  const yt=opt.yt||Array.from({length:5},(_,i)=>yd[0]+i*(yd[1]-yd[0])/4);
+  yt.forEach(v=>{node("line",{x1:l,x2:w-r,y1:ys(v),y2:ys(v),stroke:theme},s);node("text",{x:l-8,y:ys(v)+4,"text-anchor":"end"},s,(opt.yf||nf.format)(v))});
+  xt.forEach(v=>node("text",{x:xs(v),y:h-b+18,"text-anchor":"middle"},s,(opt.xf||nf.format)(v)));
+  node("text",{x:(l+w-r)/2,y:h-5,"text-anchor":"middle",class:"axis"},s,opt.xlab||"");
+  node("text",{transform:"translate(15 "+((h-b+t)/2)+") rotate(-90)","text-anchor":"middle",class:"axis"},s,opt.ylab||"");
+  return {s,xs,ys,l,r,t,b,w,h};
+}
+function drawHist(){
+  const y=el("yr").value,sec=el("sector").value,rows=D.hist.filter(a=>(y==="All"||String(a.cohort)===y)&&(sec==="All"||a.sector===sec));
+  const st=D.explorer.find(a=>String(a.cohort)===y&&a.sector===sec);
+  el("explorer-result").textContent=st&&st.n?nf.format(st.n)+" records · "+usd(st.median)+" median earnings · "+pct(st.above_share)+" above their national cohort benchmark.":"No reported rows for this selection.";
+  if(!st||!st.n){one("hist",".chart").replaceChildren();caption("hist",0);return}
+  const counts=new Map();rows.forEach(a=>counts.set(a.lower,(counts.get(a.lower)||0)+a.n));
+  const xmax=Math.max(...counts.keys())+5000,top=Math.ceil(Math.max(...counts.values())/4)*4;
+  const f=frame("hist",[0,xmax],[0,top],{xf:k,xlab:"Median student earnings (2015 dollars)",ylab:"College-cohort records"});
+  counts.forEach((v,start)=>{const bar=node("rect",{x:f.xs(start)+1,y:f.ys(v),width:Math.max(1,f.xs(start+5000)-f.xs(start)-2),height:f.ys(0)-f.ys(v),fill:"#23658b"},f.s);readableMark(bar,usd(start)+" to under "+usd(start+5000)+": "+nf.format(v)+" records")});
+  node("line",{x1:f.xs(st.median),x2:f.xs(st.median),y1:f.t,y2:f.ys(0),stroke:"#a74820","stroke-dasharray":"5 4"},f.s);caption("hist",st.n);
+}
+function drawCoverage(){
+  const f=frame("coverage",[1979.4,1991.6],[0,1],{xt:D.coverage.map(x=>x.cohort),xf:String,yf:pct,xlab:"Birth year",ylab:"Share with usable earnings"});
+  D.coverage.forEach(v=>{const z=node("rect",{x:f.xs(v.cohort-.32),width:f.xs(.64)-f.xs(0),y:f.ys(v.share),height:f.ys(0)-f.ys(v.share),fill:"#23658b"},f.s);readableMark(z,v.cohort+": "+nf.format(v.reported)+" of "+nf.format(v.possible)+" records")});caption("coverage",D.coverage.reduce((s,a)=>s+a.possible,0));
+}
+function lines(f,data,groups,xf,yf,gf,tooltip){
+  groups.forEach(label=>{const rows=data.filter(v=>gf(v)===label).sort((a,b)=>xf(a)-xf(b));
+    node("polyline",{points:rows.map(v=>f.xs(xf(v))+","+f.ys(yf(v))).join(" "),fill:"none",stroke:colors[label],"stroke-width":2.4},f.s);
+    rows.forEach(v=>{const p=node("circle",{cx:f.xs(xf(v)),cy:f.ys(yf(v)),r:3.4,fill:v.small?"white":colors[label],stroke:colors[label]},f.s);readableMark(p,tooltip(v))});
+  });
+}
+function drawTrend(){
+  const sec=el("trend-sector").value,ss=sec==="All"?sectors:[sec],rr=D.trend.filter(x=>ss.includes(x.sector));
+  const f=frame("trend",[1980,1991],[0,55000],{xt:D.coverage.map(v=>v.cohort),xf:String,yf:k,xlab:"Birth year",ylab:"Median of college earnings medians"});
+  lines(f,rr,ss,x=>x.cohort,x=>x.earnings,x=>x.sector,v=>v.sector+", "+v.cohort+": "+usd(v.earnings)+" ("+nf.format(v.n)+" records)");legend("trend",ss);caption("trend",rr.reduce((s,v)=>s+v.n,0));
+}
+function drawBands(){
+  const list=D.band_names,f=frame("bands",[-.15,6.15],[0,55000],{xt:list.map((_,i)=>i),xf:i=>list[i],yf:k,xlab:"Median parent household income (2015 dollars)",ylab:"Mean college earnings median"});
+  lines(f,D.bands,sectors,x=>list.indexOf(x.band),x=>x.earnings,x=>x.sector,v=>v.sector+", "+v.band+": "+usd(v.earnings)+" ("+nf.format(v.n)+" records)");legend("bands",sectors);caption("bands",D.n);
+}
+function drawGaps(){
+  const rows=D.gaps.filter(v=>v.group!=="Selective public"&&v.matched&&(el("overlap").value==="all"||!v.small)),h=65+rows.length*25;
+  const s=svg("gaps",h),lo=-10000,hi=12500,x=v=>240+(v-lo)/(hi-lo)*583;
+  node("line",{x1:x(0),x2:x(0),y1:6,y2:h-45,stroke:"#738794"},s);
+  rows.forEach((a,i)=>{const y=19+25*i;node("text",{x:229,y:y+4,"text-anchor":"end"},s,a.group);node("line",{x1:x(0),x2:x(a.gap),y1:y,y2:y,stroke:colors[a.sector]},s);
+    const p=node("circle",{cx:x(a.gap),cy:y,r:4.3,fill:a.small?"white":colors[a.sector],stroke:colors[a.sector],"stroke-width":2},s);readableMark(p,a.group+": "+usd(a.gap)+" across "+nf.format(a.matched)+" matches");});
+  [-10000,-5000,0,5000,10000].forEach(v=>node("text",{x:x(v),y:h-25,"text-anchor":"middle"},s,k(v)));node("text",{x:520,y:h-4,"text-anchor":"middle",class:"axis"},s,"Mean matched difference from selective public colleges (2015 dollars)");
+  table("gaptable",["Tier and sector","Mean gap","Matched rows","All rows","Overlap","Matched colleges"],rows.map(a=>[a.group,usd(a.gap),nf.format(a.matched),nf.format(a.total),pct(a.coverage),a.matched_colleges]));
+  caption("gaps",rows.reduce((s,v)=>s+v.matched,0)," in the displayed comparison groups.");
+}
+function drawCorr(){
+  const ss=svg("corr",400),labels=D.cor_labels,cw=88,ch=42,l=155,t=14;
+  D.corr.forEach(v=>{const j=labels.indexOf(v.x),i=labels.indexOf(v.y),a=Math.abs(v.value),end=v.value>=0?[28,87,128]:[165,72,33];
+    const color="rgb("+end.map(q=>Math.round(248+(q-248)*a)).join(",")+")";
+    const z=node("rect",{x:l+j*cw,y:t+i*ch,width:cw-1,height:ch-1,fill:color},ss);readableMark(z,v.x+" and "+v.y+": "+v.value.toFixed(3));
+    const n=node("text",{x:l+(j+.5)*cw,y:t+(i+.6)*ch,"text-anchor":"middle"},ss,v.value.toFixed(2));if(a>.63)n.style.fill="white";});
+  labels.forEach((v,i)=>{node("text",{x:l-9,y:t+(i+.6)*ch,"text-anchor":"end"},ss,v);node("text",{transform:"translate("+(l+(i+.5)*cw-9)+" 329) rotate(23)"},ss,v)});caption("corr",D.n);
+}
+function scatter(id,rows){
+  const xx=rows.map(v=>v.x),yy=rows.map(v=>v.y),lo=Math.floor(Math.min(...xx)/10000)*10000,hi=Math.ceil(Math.max(...xx)/10000)*10000,bot=Math.floor(Math.min(...yy)/10000)*10000,top=Math.ceil(Math.max(...yy)/10000)*10000;
+  const f=frame(id,[lo,hi],[bot,top],{xf:k,yf:k,xlab:"Fitted median earnings (2015 dollars)",ylab:id==="fit"?"Observed median earnings":"Observed minus fitted earnings"});
+  const a=id==="fit"?Math.max(lo,bot):lo,b=id==="fit"?Math.min(hi,top):hi;
+  node("line",{x1:f.xs(a),x2:f.xs(b),y1:f.ys(id==="fit"?a:0),y2:f.ys(id==="fit"?b:0),stroke:"#a74820","stroke-dasharray":"5 4"},f.s);
+  const mx=Math.max(...rows.map(v=>v.n));rows.forEach(v=>{const z=node("circle",{cx:f.xs(v.x),cy:f.ys(v.y),r:Math.max(1.2,10*Math.sqrt(v.n/mx)),fill:"#116f82",opacity:.68},f.s);readableMark(z,nf.format(v.n)+" records. Bin centered on "+usd(v.x)+" fitted, "+usd(v.y)+" "+(id==="fit"?"observed":"error"))});caption(id,D.n);
+}
+function lpm(){
+  const rs=D.score_bins,labels=["Above median","At or below"],lo=Math.min(...rs.map(v=>v.lower)),hi=Math.max(...rs.map(v=>v.lower))+.1,top=Math.ceil(10*Math.max(...rs.map(v=>v.share)))/10;
+  const f=frame("lpm",[lo,hi],[0,top],{xf:v=>v.toFixed(1),yf:pct,xlab:"Linear probability model score",ylab:"Share of actual outcome group"});
+  lines(f,rs,labels,x=>x.lower+.05,x=>x.share,x=>x.actual,v=>v.actual+", score bin "+v.lower.toFixed(1)+": "+pct(v.share));
+  node("line",{x1:f.xs(.5),x2:f.xs(.5),y1:f.t,y2:f.ys(0),stroke:"#a74820","stroke-dasharray":"5 4"},f.s);legend("lpm",labels);caption("lpm",D.n);
+}
+Object.entries(D.titles).forEach(([id,t])=>one(id,"h3").textContent=t);
+const P=D.performance[0], terms=D.equation, ex=D.cases;
+el("lead").textContent="The data cover "+nf.format(D.n)+" observed college-cohorts at "+nf.format(P.colleges)+" institutions or campus groups. The following comparisons use the same birth year and the same parent median, reported to the nearest $100.";
+const chosen=["Highly selective public","Selective nonprofit","Two-year public"].map(g=>D.gaps.find(v=>v.group===g));
+table("keytable",["Compared with selective public","Mean matched gap","Matched rows"],chosen.map(v=>[v.group,usd(v.gap),nf.format(v.matched)]));
+el("performance").textContent="The earnings regression accounted for "+pct(P.earnings_r2)+" of the variation in college medians. Its root mean squared error was "+usd(P.earnings_rmse)+". The linear probability model classified "+pct(P.accuracy)+" correctly, versus "+pct(P.majority)+" for always predicting the more common outcome. Both statistics describe performance on the same rows used to fit the models.";
+el("sensitivity").textContent="A single pooled cutoff of "+usd(P.pooled_cutoff)+" would change "+nf.format(P.labels_changed)+" labels. The linear probability model gave "+pct(P.outside_share)+" of records a score outside 0–1 ("+P.score_min.toFixed(2)+" to "+P.score_max.toFixed(2)+").";
+const cm=(a,b)=>D.confusion.find(v=>Number(v.actual)===a&&Number(v.predicted)===b).n;
+table("confusion",["Actual outcome","Predicted at/below","Predicted above"],[["At or below",nf.format(cm(0,0)),nf.format(cm(0,1))],["Above",nf.format(cm(1,0)),nf.format(cm(1,1))]]);
+table("casetable",["College","Parent median","Bottom quintile","Fitted earnings","Recorded earnings","Class score"],ex.map(v=>[v.college,usd(v.parent),pct(v.low_share),usd(v.predicted_earnings),usd(v.actual_earnings),v.lpm_score.toFixed(3)]));
+table("terms",["Term or comparison","Earnings ($)","LPM coefficient","Percentage points"],terms.map(v=>[v.comparison,v.income_dollars.toFixed(2),v.lpm_probability.toFixed(5),v.lpm_percentage_points.toFixed(2)]));
+options("yr",["All",...D.coverage.map(v=>String(v.cohort))]);options("sector",["All",...sectors]);options("trend-sector",["All",...sectors]);
+for(const id of ["yr","sector"])el(id).addEventListener("change",drawHist);
+el("trend-sector").addEventListener("change",drawTrend);el("overlap").addEventListener("change",drawGaps);
+drawHist();drawCoverage();drawTrend();drawBands();drawGaps();drawCorr();scatter("fit",D.fit);scatter("residual",D.residual);lpm();
+</script></body></html>

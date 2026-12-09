@@ -1,0 +1,188 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=.85in]{geometry}
+\usepackage{graphicx,booktabs,longtable,array,xcolor,hyperref}
+\definecolor{ink}{HTML}{172D42}
+\definecolor{teal}{HTML}{00796C}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Family income and earnings after college},pdfauthor={Styczynski}}
+\graphicspath{{./}{figures/}{../../output/figures/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.18}
+\newcommand{\chaptertitle}[1]{\clearpage{\color{ink}\section*{#1}}}
+\newcommand{\chart}[3]{\par\begin{minipage}{\linewidth}\centering\includegraphics[width=\linewidth,height=#2\textheight,keepaspectratio]{#1.pdf}\par\small\raggedright\refstepcounter{figure}\textbf{Figure \thefigure.} #3\end{minipage}\par}
+\input{values}
+\begin{document}
+\thispagestyle{empty}
+\vspace*{0.8in}
+{\large\color{teal} State higher-education board \par}
+\vspace{.23in}
+{\fontsize{35}{40}\selectfont\bfseries\color{ink} Family income and\\earnings after college\par}
+\vspace{.28in}
+{\Large Comparing students' adult earnings across college tiers and sectors\par}
+\vspace{.4in}
+{\large Styczynski \quad BUAN 314-370 \quad December 2026\par}
+\vfill
+\textbf{Scope}\quad U.S. college attendees in the 1980--1991 birth cohorts.\\
+\textbf{Replication package}\quad \url{https://github.com/mstyczynski617/Analytics-Project}\\
+\textbf{Interactive report}\quad \href{https://github.com/mstyczynski617/Analytics-Project/blob/main/docs/index.html}{Self-contained report in the repository.}\\
+\textbf{Presentation}\quad \href{https://github.com/mstyczynski617/Analytics-Project/tree/main/presentation}{Slides and recording status.}
+
+\chaptertitle{Executive summary}
+Across \Nobs{} college-cohort records, students from similar family-income backgrounds had different earnings outcomes across some college tiers. We compared each target college with selective public colleges that reported the same median parent income for the same birth year.
+
+Public two-year college medians averaged \TwoGap{} less than their matched peers, across \TwoN{} records. Highly selective public colleges averaged \HighGap{} more, across \HighN{} records. Selective private nonprofits averaged \PrivGap{} more across \PrivN{} records. Each comparison describes the portion of that tier with matching data.
+
+The earnings model had a root mean squared error of \Rmse{}. The binary model correctly classified \Accuracy{} of the observations used to fit it, compared with \Baseline{} for the majority baseline. Forecasting at enrollment would require inputs measured by that date and a separate evaluation on later students.
+
+These figures give the board a basis for investigating shortfalls. Deciding how a grant changes an individual student's earnings requires recipient-level evidence and an estimate of the benefit caused by the award.
+
+\section*{Business problem}
+\textbf{Describe.} Compare median individual adult earnings across U.S. colleges with similar median parent household incomes. The unit is one reporting college or campus group in one birth cohort.
+
+\textbf{Predict.} Estimate both the dollar median and whether it exceeds the national median of reporting colleges for that birth cohort, using family-income composition, tier and sector, region and birth year.
+
+\textbf{Prescribe.} Allocate a state's fixed access-grant budget to maximize the expected number of bottom-quintile students whose own adult earnings clear the chosen benchmark, subject to a 10\% per-college spending ceiling. This remains a proposal.
+
+\chaptertitle{What the records measure}
+Opportunity Insights linked college attendance to tax records. Table 3 reports national longitudinal estimates for each institution or reporting group and birth year. Child earnings include individual wages and self-employment income in 2014. Parent income measures average household income from the years when the child was 15--19. Monetary amounts use 2015 purchasing power.
+
+\begin{tabular}{@{}p{.24\linewidth}p{.68\linewidth}@{}}\toprule
+Measure & Meaning for the board \\\midrule
+Child median & Median earnings of the college's attendees. Published values include zero earners and are rounded to the nearest \$100.\\
+Parent median & Median household income in the cohort's families, also rounded to the nearest \$100.\\
+Low-income share & Fraction of attendees with parents in the bottom fifth nationally for that birth cohort.\\
+Tier and sector & The source combines selectivity, degree level and some ownership distinctions in its tiers. The models use the tier-sector combinations actually observed.\\
+Region and cohort & Region locates the college. Birth year fixes age in 2014.\\\bottomrule
+\end{tabular}
+
+\section*{Who is represented}
+There are \Ncollege{} reporting IDs, including \Ngrouped{} that combine multiple campuses. Each child's college reflects attendance between ages 19 and 22. A transfer student is assigned using the source's attendance rule. The population includes students who left without completing a degree.
+
+Each college counts once in each birth year with reported earnings. A small college and a large university have the same weight. The results describe differences between college-cohort medians. The distribution of individual students' earnings across the entire population is a separate quantity.
+
+\chaptertitle{Which rows entered the analysis?}
+The supplied file contains \Nraw{} records. Removing \Neq{} national aggregate records leaves \Nspec{} college-cohorts. Of those, \Nmissing{} lack the earnings outcome and required family-income inputs. All remain in the coverage audit. The \Nobs{} records with observed outcomes enter the comparisons and models, including \Nzero{} reported zero medians.
+
+\chart{coverage}{.47}{The count of colleges with usable earnings varies across birth cohorts. The denominator is the full roster in each birth year.}
+
+The 1980 cohort supplies \EarlyN{} reporting colleges, compared with \LateN{} in 1991. Changes across cohorts can reflect both the ages of attendees and the institutions available for comparison. The unique record key is reporting college ID and birth year.
+
+\chaptertitle{How did earnings vary across colleges?}
+\chart{hist}{.43}{Each observation is the median for one college-cohort. The pooled distribution weights each reporting record equally.}
+
+The pooled median is \Pooled{}. Using that single cutoff for the binary target would change \Changed{} labels (\ChangedShare{}). A within-cohort comparison asks whether a college's attendees earned more than attendees at the typical reporting college of the same age.
+
+\begin{center}\small\begin{tabular}{lrrrr}\toprule
+Sector & Records & Child median & Parent median & Above cohort median \\\midrule
+\input{sector_rows}
+\bottomrule\end{tabular}\end{center}
+The two dollar columns summarize their respective college-level medians. The last column applies the national within-cohort benchmark before combining years.
+
+\chaptertitle{How do age and family resources enter the comparison?}
+\chart{trend}{.31}{Birth year determines age in the common earnings year. Differences from left to right do not follow the same people as they age.}
+The median across colleges was \Earliest{} for the oldest birth cohort and \Latest{} for the youngest. The main comparisons therefore require the same birth year.
+
+\chart{bands}{.31}{Each point averages college medians in one parental-income band and sector. Empty cells lack reporting colleges in that combination.}
+Within the reported bands, family income and later earnings generally rise together. Raw sector comparisons mix that relationship with differences in who attended.
+
+\chaptertitle{How large are the differences at similar parent incomes?}
+\chart{gaps}{.49}{For each target record the reference is the mean at selective public colleges with the same published median parent income and birth year.}
+
+Two-year public colleges averaged \TwoObs{} in the matched sample, versus \TwoPeer{} for their selective-public peers. This covers \TwoN{} of \TwoAll{} two-year public college-cohorts (\TwoCover{}). A sensitivity check using \$5,000 parent-income brackets finds a gap of \BandedTwo{} below peers across \BandedN{} records.
+
+Selective nonprofits averaged \PrivGap{} above their matched reference. Highly selective public colleges averaged \HighGap{} above theirs. Some elite-group comparisons have few matches. Appendix A gives the denominators.
+
+\chaptertitle{What information helps describe earnings?}
+\chart{corr}{.49}{The Pearson matrix uses the complete analysis rows. The above-median label uses the earnings outcome. Neither outcome serves as a predictor of the other.}
+
+Median parent income has a correlation of \RankIncome{} with median child earnings and \RankLabel{} with the binary outcome. Bottom-quintile share describes a part of the family-income distribution that a median alone hides. Region and the observed tier-sector combination describe between-institution differences. Cohort indicators absorb average differences at each measurement age.
+
+\section*{What the model compares}
+Both ordinary linear models use the same predictors on all \Nobs{} rows. Reference categories are selective public, Northeast and the 1985 birth cohort. One numeric unit represents \$10,000 in parent income or 10 percentage points in the low-income share. The estimated equations appear in Appendix B.
+
+\chaptertitle{How close are the fitted earnings estimates?}
+Holding the other inputs fixed, a \$10,000 higher median parent income corresponds to \ParSlope{} higher fitted earnings. A 10-percentage-point larger bottom-quintile share corresponds to \LowSlope{} lower fitted earnings.
+
+\chart{fit}{.30}{The diagonal marks equal fitted and observed earnings. Circle area represents the count of college-cohort records in each bin.}
+\chart{residual}{.30}{Residuals subtract fitted from observed earnings. Positive residuals identify cohorts whose earnings exceeded their fitted values.}
+
+The regression gives $R^2=\FitRsq$ and RMSE \Rmse{}, compared with \NullRmse{} using only the sample mean. Mean absolute error is \Mae{}. All are in-sample statistics.
+
+\chaptertitle{Can the model identify above-median cohorts?}
+A score of at least 0.5 predicts a yes. The linear probability model classifies \Accuracy{} of modeled rows correctly, against \Baseline{} for always choosing the majority class. Its $R^2$ is \ClassRsq{}.
+
+\begin{center}\begin{tabular}{lrr}\toprule
+Actual outcome & Predicted at or below & Predicted above \\\midrule
+At or below benchmark & \TrueNeg & \FalsePos\\
+Above benchmark & \FalseNeg & \TruePos\\\bottomrule
+\end{tabular}\end{center}
+
+\chart{lpm}{.37}{Score distributions for the actual yes and no groups. Each group's percentages sum to 100\%.}
+
+Scores range from \MinProb{} to \MaxProb{}. There are \LowProb{} below zero and \HighProb{} above one, or \OutShare{} outside the probability range. The reported scores retain these values. Holding other inputs fixed, each \$10,000 increase in parent income corresponds to \ParProb{} percentage points higher fitted probability. A 10-point increase in bottom-quintile share corresponds to \LowPct{} percentage points lower fitted probability.
+
+\chaptertitle{What would the board see for actual college profiles?}
+The examples come from the West in the 1985 birth cohort. In each selected tier, the profile closest to \$70,000 in parent income was chosen before looking at its earnings.
+
+\small\begin{tabular}{@{}p{.235\linewidth}rrrrr@{}}\toprule
+College & Parent median & Low share & Fit & Actual & Score\\\midrule
+\input{case_rows}
+\bottomrule\end{tabular}\normalsize
+
+For Portland Community College, the fitted median is \WestCase{} with an above-benchmark score of \WestScore{}. These observations illustrate how to read each output. All were included in fitting the models.
+
+\section*{Implications and limits}
+The board can compare the public two-year shortfall with the near-zero difference for selective nonprofits, then examine possible explanations within its state. Program mix, completion, transfers, local labor markets and selection into attendance may all affect the pattern. Matching two student bodies on median parent income still allows differences in their income distributions.
+
+The oldest students turned 34 in the earnings year and the youngest turned 23. The single earnings year cannot distinguish aging from other differences between successive cohorts. Repeated observations from the same college share institutional features. The coefficient tables provide uncertainty estimates clustered by reporting college.
+
+\chaptertitle{What would justify allocating access grants?}
+The policy question concerns how many bottom-quintile students would clear the national college-median benchmark with a grant. The model describes a college cohort. Its score cannot reveal the change in an individual recipient's probability attributable to funding.
+
+At eligible college $i$ in the state, let $g_i$ denote grants funded, $c_i$ the cost per award, $n_i$ the eligible capacity and $\delta_i$ the incremental probability that a grant moves a recipient above the benchmark. With a fixed budget $B$, constant per-award effects and independent awards, the proposal is
+\[
+\max_{g_i}\ \sum_i g_i\delta_i,\qquad
+\sum_i c_i g_i=B,\qquad 0\le c_i g_i\le 0.10B,\qquad
+g_i\in\{0,\ldots,n_i\}.
+\]
+Full spending requires at least ten colleges, adequate capacity and compatible award sizes. The board would specify a rule for any indivisible remainder.
+
+\section*{Next measurements}
+For an enrollment-time forecast, record household income and enrollment as of the scoring date. The source uses family income through age 19 and assigns attendance through age 22. A future evaluation could choose a common earnings age and test predictions on later cohorts.
+
+For the allocation, link eligible applicants and awards to subsequent earnings. A grant lottery or credible eligibility cutoff could help estimate the change due to an award. Table 3's conditional quintile outcomes refer to national student-income quintiles. Those categories have different cutoffs from the median across reporting colleges.
+
+\chaptertitle{Sources and reproducibility}
+Chetty, Raj, John N. Friedman, Emmanuel Saez, Nicholas Turner and Danny Yagan (2020). \emph{Income Segregation and Intergenerational Mobility Across Colleges in the United States}. Quarterly Journal of Economics 135(3), 1567--1633. \url{https://doi.org/10.1093/qje/qjaa005}.
+
+Opportunity Insights. Mobility Report Cards, baseline longitudinal Table 3. \url{https://opportunityinsights.org/data/}.
+
+\href{https://opportunityinsights.org/wp-content/uploads/2018/04/Codebook-MRC-Table-3.pdf}{Table 3 codebook}, with the \href{https://opportunityinsights.org/wp-content/uploads/2018/03/Codebook-MRC-Table-1.pdf}{Table 1 income definitions} and \href{https://opportunityinsights.org/wp-content/uploads/2018/04/Codebook-MRC-Table-2.pdf}{Table 2 campus-group definitions}. The provenance record identifies the exact source-file checksum.
+
+\section*{Appendix A. Overlap in the tier comparisons}
+\small\begin{tabular}{@{}lrrrr@{}}\toprule
+Comparison group & Mean gap & Matched rows & Coverage & Colleges\\\midrule
+\input{matched_rows}
+\bottomrule\end{tabular}\normalsize
+
+Match coverage is the fraction of a group's records with a reference college at the same parent median and birth year. The selective-public average is zero by construction.
+
+\chaptertitle{Appendix B. Fitted equations}
+For each model, add its intercept, both numeric inputs times their coefficients, and the applicable group, region and cohort coefficients. The table gives every fitted coefficient. The last column converts the probability coefficient to percentage points. All slopes hold the remaining terms fixed. The intercept at zero family income lies outside the observed data.
+
+\small\begin{longtable}{@{}p{.50\linewidth}rrr@{}}\toprule
+Input or comparison & Earnings (\$) & Score & Points\\\midrule\endhead
+\input{coefficient_rows}
+\bottomrule\end{longtable}\normalsize
+
+\chaptertitle{Appendix C. Codebook, cleaning and AI use}
+\footnotesize\begin{longtable}{@{}p{.10\linewidth}p{.43\linewidth}p{.12\linewidth}p{.16\linewidth}r@{}}\toprule
+Field & Measure & Units & Observed & Missing\\\midrule\endhead
+\input{dictionary_rows}
+\bottomrule\end{longtable}\normalsize
+\textbf{Row accounting.} From \Nraw{} records subtract \Neq{} aggregate rows and \Nmissing{} unavailable college outcomes to reach \Nobs{} analysis records. Keeping reported zeros and decoding categories changed no counts. The full codebook, input audit, cleaning log and model tables accompany the R scripts.
+
+\textbf{AI use.} Codex wrote and ran the R analysis and assembled the figures and report draft. Programmatic checks cover unique identifiers, row exclusions, median labels and classification totals. The student selected the research question, approved the analysis population and delegated the benchmark choice. Final interpretation, the recommendation and the personal evaluation of the collaboration are the student's work to complete.
+\end{document}
