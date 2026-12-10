@@ -8,7 +8,7 @@ Record your own ratings after reviewing the outputs and rehearsing. The evidence
 | Refining problem statements | useful with supervision|AI helped develop the birth cohort benchmark and assisted in checking the objectives. |I supplied the descriptive, predictive, and prescriptive questions. |
 | Searching for data | left more to be desired| AI helped search for potential data sources.| I did not end up using a data source found by AI.|
 | Checking viability |strong partner |AI audited 29,580 records, 84 columns, missing values, and correlations. |I established the research objective and. aapproved the population used for comparisons. |
-| Collection and provenance | | | |
+| Collection and provenance | strong partner| | |
 | Cleaning | | | |
 | Codebook | | | |
 | Exploration | | | |
