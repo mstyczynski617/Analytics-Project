@@ -4,7 +4,7 @@ The student owns the expectation and interpretation columns. Use the linked tabl
 
 | Sub-question | Output in output/tables | Measure or comparison | What I expect | What I found |
 | --- | --- | --- | --- | --- |
-| What is the distribution of earnings medians? | variable_distributions.csv, earnings_histogram.csv | College-cohort quartiles and histogram | | |
+| What is the distribution of earnings medians? | variable_distributions.csv, earnings_histogram.csv | College-cohort quartiles and histogram | | From 26,097 records, there was an average of $28,236 and the median was $26,400. The middle fell between $19,200 and $34,700 and the highest value was $121,300.|
 | How do family incomes and bottom-quintile shares vary? | variable_distributions.csv | Parent median and bottom-quintile fraction | | |
 | Which tiers actually occur in each sector? | observed_tier_sector_cells.csv | Counts by tier and sector | | |
 | How different are the unadjusted sector medians? | sector_summary.csv | Medians of college medians | | |
