@@ -4,7 +4,7 @@ Record your own ratings after reviewing the outputs and rehearsing. The evidence
 
 | Task | Rating | Specific evidence from the log | What I supplied or caught |
 | --- | --- | --- | --- |
-| Brainstorming questions | | | |
+| fBrainstorming questions | | | |
 | Refining problem statements | | | |
 | Searching for data | | | |
 | Checking viability | | | |
