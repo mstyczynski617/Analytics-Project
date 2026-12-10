@@ -12,8 +12,8 @@ Record your own ratings after reviewing the outputs and rehearsing. The evidence
 | Cleaning |strong partner | AI excluded missing earnings records while retaining six reported zero medians. |I approved the cleaning decisions. |
 | Codebook |strong partner | AI generated a dictionary with variable definitions, units, and data types.|I established what variables mattered to the research question. |
 | Exploration | useful with supervision|AI proposed the exploration questions. |I answered each question with what I expected to happen and what actually happened. |
-| Prototyping figures |strong partner |Ai generated nine figures and verified that they reproduced consistently. |I established the focus of the charts and gave feedback about the charts. |
-| Interactive report |strong partner|Ai created the interactive explorer and checked the filter combinations. | I approved GitHub pages.|
+| Prototyping figures |strong partner |AI generated nine figures and verified that they reproduced consistently. |I established the focus of the charts and gave feedback about the charts. |
+| Interactive report |strong partner|AI created the interactive explorer and checked the filter combinations. | I approved GitHub pages.|
 | Regression models |useful with supervision| AI provided the code for the two regression models.|I used the code to build the models in R. |
 | GitHub and version control | strong partner|AI published the project files in GitHub. | I created the GitHub account and specified what to be published.|
 | Replication package |strong partner|AI reproduced all 25 CSV tables and nine figures. |I requested a functioning project repository. |
